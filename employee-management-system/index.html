@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staffroom – Employee Management System</title>
+<meta name="description" content="Add, find, edit and remove employees. Data is saved in your browser.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1 class="brand">Staffroom</h1>
+  <button class="btn primary" id="addBtn" type="button">Add employee</button>
+</header>
+
+<main>
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><span class="num" id="sTotal">0</span><span>Employees</span></div>
+    <div class="stat"><span class="num" id="sActive">0</span><span>Active</span></div>
+    <div class="stat"><span class="num" id="sLeave">0</span><span>On leave</span></div>
+    <div class="stat"><span class="num" id="sAvg">0</span><span>Average salary</span></div>
+  </section>
+
+  <section class="panel" aria-labelledby="depTitle">
+    <h2 id="depTitle">People by department</h2>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="listTitle">
+    <h2 id="listTitle">Employees</h2>
+    <div class="tools">
+      <label class="field grow">Search<input type="search" id="q" placeholder="Name, role or email"></label>
+      <label class="field">Department<select id="fDept"><option value="">All</option></select></label>
+      <label class="field">Status<select id="fStatus"><option value="">All</option><option>Active</option><option>On leave</option></select></label>
+      <label class="field">Sort by<select id="sort"><option value="name">Name</option><option value="salary">Salary (high first)</option><option value="joined">Newest joiner</option></select></label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <table>
+      <thead><tr><th>Employee</th><th>Department</th><th>Joined</th><th>Salary</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>
+      <p>No employees match these filters.</p>
+      <button class="btn" id="clearBtn" type="button">Clear filters</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="formDlg">
+  <form id="form" novalidate>
+    <h2 id="formTitle">Add employee</h2>
+    <input type="hidden" id="id">
+    <label class="field">Full name<input id="name" required autocomplete="off"><small class="err" id="eName"></small></label>
+    <label class="field">Email<input id="email" type="email" required autocomplete="off"><small class="err" id="eEmail"></small></label>
+    <label class="field">Job title<input id="role" required><small class="err" id="eRole"></small></label>
+    <div class="two">
+      <label class="field">Department<select id="dept"><option>Engineering</option><option>Design</option><option>Sales</option><option>HR</option><option>Finance</option></select></label>
+      <label class="field">Status<select id="status"><option>Active</option><option>On leave</option></select></label>
+    </div>
+    <div class="two">
+      <label class="field">Annual salary<input id="salary" type="number" min="0" step="1000" required><small class="err" id="eSalary"></small></label>
+      <label class="field">Joined on<input id="joined" type="date" required><small class="err" id="eJoined"></small></label>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="cancel">Cancel</button>
+      <button class="btn primary" type="submit">Save employee</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="delDlg">
+  <form method="dialog">
+    <h2>Delete employee?</h2>
+    <p id="delText"></p>
+    <div class="actions">
+      <button class="btn" value="no">Keep employee</button>
+      <button class="btn danger" value="yes">Delete employee</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
